@@ -21,7 +21,7 @@ omp / dsh
 ## 快速开始
 
 ```powershell
-# 新机器首次准备
+# 新机器首次准备（已复制 DeepSeek userToken 时加 -DeepSeekTokenFromClipboard）
 .\stack\scripts\bootstrap.ps1
 
 # 已有环境：启动 + 测试

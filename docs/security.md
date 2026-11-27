@@ -43,6 +43,7 @@ git check-ignore -v stack/.env stack/client-key.txt .sidecars data
 - 固定版本，不要盲目 `git pull`；升级前备份 `.env` 和数据。
 - sidecar 可能把 prompt/代码发给上游平台；不要在请求里放不必要的密钥。
 - 不要把 sidecar 管理面板暴露到公网；默认只监听 `127.0.0.1`。
+- OpenSeek 构建时通过 `.dockerignore` 排除 `.env`/`.venv`；2026-11-27 检查镜像为 `NO_ENV`/`NO_VENV`。
 
 ## 5. 日志与脱敏
 

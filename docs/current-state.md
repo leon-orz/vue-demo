@@ -21,6 +21,7 @@ DeepSeek 网页版这条链路已经跑通，OMP 已接入；DSH 还没切，Wor
 | 工具调用 | 带 `tools` 的请求返回 `tool_calls`（`get_weather` 测试） |
 | OMP | 已接通：`local-gateway/deepseek-chat:high` → `http://127.0.0.1:3001/v1` |
 | DSH | 未切换，仍走 `cc-switch-sole-api` |
+| 跨机器部署准备 | 干净克隆 + `bootstrap.ps1 -NoStart` 验证通过；生成 `stack/.env`、sidecar `.env/.dockerignore`；镜像无 `.env`/`.venv` |
 
 ## 3. OMP 配置现状
 
@@ -40,6 +41,7 @@ DeepSeek 网页版这条链路已经跑通，OMP 已接入；DSH 还没切，Wor
 - **没有官方付费兜底**：当前只有 DeepSeek 网页版；如果 OpenSeek 或网页账号失效，没有自动降级到官方 API。
 - **DSH 仍走 SoleAPI**：用户尚未切到本地网关。
 - **DeepSeek 网页 token 会过期**：17:20 出现 `INVALID_TOKEN`；需要重新登录网页版取新 `userToken`，更新 `.sidecars/openseek/.env` 后重建 openseek。
+- **跨机器部署仍需手动**：bootstrap 只准备环境；new-api 管理员/渠道/令牌、OMP/DSH 配置要手动做。
 
 ## 5. 关键文件
 

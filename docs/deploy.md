@@ -1,12 +1,13 @@
 # 跨机器部署与迁移
 
-结论：**可以在另一台 Windows 电脑部署**，但不是 `git clone` 完就能直接跑——第三方 sidecar 源码、密钥和 new-api 数据不在 git 里，需要单独准备或迁移。
+结论：**可以在另一台 Windows 电脑部署**。`git clone` 后运行 `bootstrap.ps1` 能准备大部分环境；第三方 sidecar 源码、密钥、new-api 初始化仍需单独处理。
 
 ## 1. 前置条件
 
 - Windows 10/11。
 - Docker Desktop 已安装并启动（Linux 容器）。
 - Git + PowerShell。
+- 当前运行栈只需要 Git + Docker；Node/Python 不是必需（OpenSeek 在容器里跑）。
 - 可选：uv/Python（仅本地调试 OpenSeek 时需要）。
 - 目标机器端口 `3001`、`2666` 可用；如果 3001 被占用，改 `stack/docker-compose.yml` 的宿主端口。
 
@@ -32,16 +33,35 @@ GitHub 下载慢时，先手动下载 OpenSeek zip，再：
 .\stack\scripts\bootstrap.ps1 -OpenSeekZip C:\path\OpenSeek-main.zip
 ```
 
+只想准备文件、不启动：
+
+```powershell
+.\stack\scripts\bootstrap.ps1 -NoStart
+```
+
 它会做：
 
-- 检查 Docker 是否在运行。
+- 检查 Docker 是否在运行（`-NoStart` 时跳过）。
 - 缺失时生成 `stack/.env`（随机 `SESSION_SECRET`）。
 - 缺失时克隆/解压 OpenSeek 到 `.sidecars/openseek`。
 - 缺失时创建 `.sidecars/openseek/.env` 占位文件。
+- 创建 sidecar 的 `.dockerignore`（排除 `.env`/`.venv`）。
 - 启动 new-api；如果 token 已填，再构建并启动 OpenSeek。
 - 等待服务并打印下一步。
 
 它**不会**做：new-api 管理员、渠道、客户端令牌、OMP/DSH 配置。这些仍按下面步骤手动做。
+
+### 已验证（2026-11-27）
+
+用本地干净克隆模拟新电脑，验证了准备和构建：
+
+- `bootstrap.ps1 -NoStart -OpenSeekZip ...` 能生成 `stack/.env`（64 位随机 `SESSION_SECRET`）。
+- 能解压 OpenSeek、创建 `.sidecars/openseek/.env` 占位文件和 `.dockerignore`。
+- `docker compose config` 能解析出 `new-api`、`openseek` 两个服务，`SESSION_SECRET` 非空。
+- `docker compose build openseek` 成功；镜像检查结果为 `NO_ENV`、`NO_VENV`、`HAS_REQ`，没有把 `.env`/`.venv` 带进镜像。
+- 没有在临时克隆里跑 new-api 管理员/渠道/令牌初始化；这些仍需浏览器手动完成。
+
+注意：Docker Desktop 必须已启动；`-NoStart` 只准备文件，不检查/启动 Docker。
 
 ### 2.1 拉仓库
 

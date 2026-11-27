@@ -11,11 +11,25 @@
 | `save-client-key.ps1` | 从剪贴板写 `stack/client-key.txt` | 本机客户端 key 文件 |
 | `test-gateway.ps1` | 用客户端 key 调 new-api | 只读（发一次测试请求） |
 
+## bootstrap.ps1 参数
+
+- `-DeepSeekTokenFromClipboard`：从剪贴板写入 DeepSeek `userToken`。
+- `-OpenSeekZip <zip>`：不从 GitHub clone，改用本地 zip。
+- `-NoStart`：只准备文件，不检查 Docker、不启动服务。
+
+它不会配置 new-api 管理员/渠道/客户端令牌，也不会改 OMP/DSH。
+
 ## 用法
 
 ```powershell
 # 新机器首次准备（推荐）
 .\stack\scripts\bootstrap.ps1
+
+# 已复制 DeepSeek userToken
+.\stack\scripts\bootstrap.ps1 -DeepSeekTokenFromClipboard
+
+# 只准备文件，不启动
+.\stack\scripts\bootstrap.ps1 -NoStart
 
 # 启动
 .\stack\scripts\start-stack.ps1
