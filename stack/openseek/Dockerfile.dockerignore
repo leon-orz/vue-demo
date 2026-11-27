@@ -1,0 +1,6 @@
+# 构建时排除本机 venv、token 和缓存，避免上下文过大或泄密。
+.venv/
+.env
+__pycache__/
+*.pyc
+.git/

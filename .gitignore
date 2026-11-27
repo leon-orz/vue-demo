@@ -1,0 +1,23 @@
+# 依赖/构建（未来自研时用）
+node_modules/
+dist/
+coverage/
+
+# 运行数据
+data/
+*.log
+
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+!stack/.env.example
+stack/.env
+stack/client-key.txt
+stack/scripts/client-key.txt
+
+# 第三方 sidecar 源码
+.sidecars/
+
+# 系统
+.DS_Store

@@ -1,0 +1,32 @@
+# 本地 AI 网关栈
+# - new-api：统一入口/渠道/令牌/日志，宿主 127.0.0.1:3001
+# - openseek：DeepSeek 网页版 sidecar，宿主 127.0.0.1:2666
+# 运行说明见 stack/README.md。
+services:
+  openseek:
+    build:
+      # 第三方源码在 .sidecars/openseek（gitignore）；Dockerfile 由本仓库提供。
+      context: ../.sidecars/openseek
+      dockerfile: ../../stack/openseek/Dockerfile
+    container_name: openseek
+    restart: unless-stopped
+    env_file:
+      # DeepSeek 网页版 token；不要提交。
+      - ../.sidecars/openseek/.env
+    ports:
+      # 只绑定本机，供调试和 new-api 之外的直连测试。
+      - "127.0.0.1:2666:2666"
+
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: new-api
+    restart: unless-stopped
+    ports:
+      # 3000 被 word-demo-backend 占用，宿主改用 3001；容器内仍是 3000。
+      - "127.0.0.1:3001:3000"
+    environment:
+      TZ: Asia/Shanghai
+      SESSION_SECRET: ${SESSION_SECRET}
+    volumes:
+      # new-api 的 SQLite/日志/配置数据；不要提交。
+      - ../data/new-api:/data
