@@ -21,6 +21,10 @@ omp / dsh
 ## 快速开始
 
 ```powershell
+# 新机器首次准备
+.\stack\scripts\bootstrap.ps1
+
+# 已有环境：启动 + 测试
 docker compose -f stack/docker-compose.yml up -d
 .\stack\scripts\test-gateway.ps1
 ```

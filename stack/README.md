@@ -15,6 +15,8 @@
 
 ## 2. 首次配置
 
+> 想少手动：先运行 `.\stack\scripts\bootstrap.ps1`。它会生成 `stack/.env`、准备 `.sidecars/openseek`、启动能启动的服务；new-api 管理员/渠道/令牌仍按下面步骤手动做。详细见 [`../docs/deploy.md`](../docs/deploy.md)。
+
 ### 2.1 new-api 的 session secret
 
 ```powershell

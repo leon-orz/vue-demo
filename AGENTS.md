@@ -68,6 +68,9 @@
 ## 5. 常用命令
 
 ```powershell
+# 新机器首次准备
+.\stack\scripts\bootstrap.ps1
+
 # 启动/更新整个栈
 docker compose -f stack/docker-compose.yml up -d
 

@@ -4,6 +4,7 @@
 
 | 脚本 | 作用 | 会改什么 |
 |---|---|---|
+| `bootstrap.ps1` | 新机器一键准备：env、OpenSeek 源码、启动 | 本机配置 + Docker |
 | `start-stack.ps1` | 启动/更新 new-api + openseek | Docker 容器 |
 | `restart-openseek.ps1` | 改 OpenSeek token/config 后重建 | openseek 容器 |
 | `set-token-from-clipboard.ps1` | 从剪贴板写 `.sidecars/openseek/.env` | 本机 sidecar 配置 |
@@ -13,6 +14,9 @@
 ## 用法
 
 ```powershell
+# 新机器首次准备（推荐）
+.\stack\scripts\bootstrap.ps1
+
 # 启动
 .\stack\scripts\start-stack.ps1
 

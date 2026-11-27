@@ -11,7 +11,7 @@ if (-not (Test-Path $compose)) {
 }
 
 Set-Location $repoRoot
-docker compose -f $compose up -d --force-recreate openseek
+docker compose -f $compose up -d --build --force-recreate openseek
 if ($LASTEXITCODE -ne 0) {
     throw 'OpenSeek 重建失败'
 }

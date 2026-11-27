@@ -12,6 +12,37 @@
 
 ## 2. 全新部署（不迁移旧数据）
 
+### 快速路径：一键 bootstrap（推荐先试）
+
+```powershell
+git clone <repo-url>
+cd vue-demo
+.\stack\scripts\bootstrap.ps1
+```
+
+如果 DeepSeek `userToken` 已经复制到剪贴板：
+
+```powershell
+.\stack\scripts\bootstrap.ps1 -DeepSeekTokenFromClipboard
+```
+
+GitHub 下载慢时，先手动下载 OpenSeek zip，再：
+
+```powershell
+.\stack\scripts\bootstrap.ps1 -OpenSeekZip C:\path\OpenSeek-main.zip
+```
+
+它会做：
+
+- 检查 Docker 是否在运行。
+- 缺失时生成 `stack/.env`（随机 `SESSION_SECRET`）。
+- 缺失时克隆/解压 OpenSeek 到 `.sidecars/openseek`。
+- 缺失时创建 `.sidecars/openseek/.env` 占位文件。
+- 启动 new-api；如果 token 已填，再构建并启动 OpenSeek。
+- 等待服务并打印下一步。
+
+它**不会**做：new-api 管理员、渠道、客户端令牌、OMP/DSH 配置。这些仍按下面步骤手动做。
+
 ### 2.1 拉仓库
 
 ```powershell
