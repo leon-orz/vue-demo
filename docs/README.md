@@ -9,7 +9,8 @@
 5. [roadmap.md](roadmap.md) — 下一步
 6. [security.md](security.md) — 安全与密钥
 7. [sidecars.md](sidecars.md) — 外部 sidecar 项目
-8. [magpie.md](magpie.md) — Magpie 评估
+8. [deploy.md](deploy.md) — 跨机器部署与迁移
+9. [magpie.md](magpie.md) — Magpie 评估
 
 ## 文档职责
 
@@ -22,6 +23,7 @@
 | [roadmap.md](roadmap.md) | 阶段计划、待办、开放问题 | 计划变化 |
 | [security.md](security.md) | 密钥、网络、风控、备份 | 安全策略变化 |
 | [sidecars.md](sidecars.md) | OpenSeek/WorkBuddy/Trae 等外部项目 | 新增或替换 sidecar |
+| [deploy.md](deploy.md) | 全新部署、现有实例迁移、跨机器注意事项 | 部署方式变化 |
 | [magpie.md](magpie.md) | Magpie 能力、适配性、实验计划 | 评估进展 |
 | [../stack/README.md](../stack/README.md) | 运行命令、渠道/token 配置 | 运行方式变化 |
 | [../stack/openseek/README.md](../stack/openseek/README.md) | OpenSeek 镜像与配置 | sidecar 变化 |

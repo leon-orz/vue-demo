@@ -1,6 +1,6 @@
 # 运行栈手册
 
-本目录只负责**运行**：`new-api` + `openseek`。架构和跨模块说明见 [`../docs/architecture.md`](../docs/architecture.md)；OpenSeek 镜像说明见 [`openseek/README.md`](openseek/README.md)。
+本目录只负责**运行**：`new-api` + `openseek`。架构和跨模块说明见 [`../docs/architecture.md`](../docs/architecture.md)；OpenSeek 镜像说明见 [`openseek/README.md`](openseek/README.md)；换机器部署见 [`../docs/deploy.md`](../docs/deploy.md)。
 
 ## 1. 服务与端口
 

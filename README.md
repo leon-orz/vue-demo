@@ -25,7 +25,7 @@ docker compose -f stack/docker-compose.yml up -d
 .\stack\scripts\test-gateway.ps1
 ```
 
-首次配置（DeepSeek token、new-api 管理员、渠道、客户端令牌）见 [stack/README.md](stack/README.md)。
+首次配置（DeepSeek token、new-api 管理员、渠道、客户端令牌）见 [stack/README.md](stack/README.md)。换机器部署见 [docs/deploy.md](docs/deploy.md)。
 
 ## 文档
 
@@ -36,6 +36,7 @@ docker compose -f stack/docker-compose.yml up -d
 - [docs/roadmap.md](docs/roadmap.md)：下一阶段计划
 - [docs/security.md](docs/security.md)：密钥、网络、风控
 - [docs/sidecars.md](docs/sidecars.md)：OpenSeek / WorkBuddy / Trae 等 sidecar
+- [docs/deploy.md](docs/deploy.md)：跨机器部署与迁移
 - [docs/magpie.md](docs/magpie.md)：Magpie 评估
 - [stack/README.md](stack/README.md)：运行手册
 - [stack/scripts/README.md](stack/scripts/README.md)：脚本说明

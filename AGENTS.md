@@ -30,6 +30,7 @@
 │  ├─ roadmap.md           # 下一阶段计划
 │  ├─ security.md          # 密钥/网络/风控
 │  ├─ sidecars.md          # 外部 sidecar 项目
+│  ├─ deploy.md            # 跨机器部署/迁移
 │  └─ magpie.md            # Magpie 评估
 ├─ stack/                  # 运行栈（new-api + openseek）
 │  ├─ README.md            # 本模块运行手册
@@ -52,6 +53,7 @@
 | 下一步计划 | `docs/roadmap.md` |
 | 安全/密钥/风控 | `docs/security.md` |
 | 外部 sidecar 说明 | `docs/sidecars.md` |
+| 跨机器部署/迁移 | `docs/deploy.md` |
 | Magpie 评估 | `docs/magpie.md` |
 | 运行命令 | `stack/README.md` |
 | OpenSeek 镜像/配置 | `stack/openseek/README.md` |
