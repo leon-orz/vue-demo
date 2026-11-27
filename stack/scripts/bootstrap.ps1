@@ -104,6 +104,14 @@ if ($needSidecar) {
     Write-Host 'OpenSeek 源码已存在，保留'
 }
 
+# 保证构建上下文排除 .env/.venv，避免 token 被 COPY 进镜像。
+# 即使 Docker 不读取 Dockerfile.dockerignore，这个上下文级 .dockerignore 也会生效。
+$dockerIgnore = Join-Path $sidecarDir '.dockerignore'
+if (-not (Test-Path $dockerIgnore)) {
+    Set-Content -Path $dockerIgnore -Value ".venv/`n.env`n__pycache__/`n*.pyc`n.git/" -Encoding utf8
+    Write-Host '已创建 .sidecars/openseek/.dockerignore（排除 .env/.venv）'
+}
+
 Write-Step '准备 DeepSeek token'
 if ($DeepSeekTokenFromClipboard) {
     & (Join-Path $PSScriptRoot 'set-token-from-clipboard.ps1')
