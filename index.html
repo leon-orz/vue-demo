@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vue 3 + Vite 8 + TypeScript 的 demo 合集，目录即 demo。" />
+    <meta name="theme-color" content="#42b883" />
+    <title>Vue Demo Lab</title>
+    <script>
+      // 在首屏渲染前恢复主题，避免深色模式闪白。
+      try {
+        if (localStorage.getItem('demo-lab:dark') === 'true') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* 隐私模式下 localStorage 可能不可用 */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
