@@ -42,43 +42,18 @@ npm test           # vitest run：表单校验纯函数 + 全 demo 冒烟
 
 ## 目录结构
 
-```
+```text
 .
-├─ AGENTS.md                 # 协作约定：修改流程、边界与验证矩阵
-├─ README.md                 # 本文件：技术栈、命令、目录、demo 清单
-├─ index.html                # 含首屏深色模式恢复脚本
-├─ env.d.ts                  # Vite 客户端类型引用
-├─ vite.config.ts            # vue / devtools / tailwind 插件 + @ 别名
-├─ vitest.config.ts
-├─ tsconfig.json             # 应用代码（含 DOM 类型）
-├─ tsconfig.node.json        # 构建配置文件（Node 类型）
-├─ notes/                    # 阅读笔记（非 demo 内容，不影响构建）
-├─ public/favicon.svg
-└─ src/
-   ├─ main.ts
-   ├─ App.vue               # 布局 + RouterView + 主题副作用
-   ├─ router/index.ts       # 由 demos 注册表生成路由
-   ├─ demos/
-   │  ├─ registry.ts        # import.meta.glob 扫描 demos 目录
-   │  ├─ reactivity-basics/ # 目录名即 slug
-   │  │  ├─ meta.ts
-   │  │  └─ index.vue
-   │  ├─ form-validation/
-   │  │  ├─ meta.ts
-   │  │  ├─ index.vue
-   │  │  ├─ TextField.vue   # defineModel 自定义 v-model
-   │  │  ├─ useSignupForm.ts
-   │  │  ├─ validators.ts
-   │  │  └─ validators.test.ts
-   │  └─ persisted-todos/
-   ├─ components/DemoPage.vue   # demo 页统一外壳（标题/描述/标签）
-   ├─ layouts/DefaultLayout.vue # 顶栏、主题切换、页脚
-   ├─ views/HomeView.vue        # 首页：搜索 + 标签筛选
-   ├─ stores/app.ts             # 仅主题等外壳状态
-   ├─ app.smoke.test.ts         # 冒烟测试：挂载 App + 遍历所有 demo 路由
-   ├─ types/                    # DemoMeta、路由 meta 类型增强
-   └─ styles/main.css           # Tailwind 入口 + 品牌色 + 组件类
+├─ src/        # 应用源码：demos/ 下一个目录就是一个 demo
+├─ docs/       # 项目文档：结构、现状、参考资料
+├─ public/     # 原样拷贝的静态资源
+├─ index.html  # 入口 HTML
+├─ vite.config.ts / vitest.config.ts
+├─ tsconfig.json / tsconfig.node.json
+└─ README.md / AGENTS.md
 ```
+
+完整的目录职责、核心链路和“改哪里”速查见 [docs/项目结构.md](./docs/项目结构.md)。
 
 ## 新增一个 demo
 
@@ -145,19 +120,20 @@ registry.ts 的 demos（按 order 排序、汇总 tags）
 | `/demos/mini-game` | 小游戏方向占位页（待补充玩法与素材） |
 | `/demos/web3d` | Web3D 方向占位页（待补充场景与渲染方案） |
 
-## 阅读笔记与项目文档
+## 项目文档
 
-`notes/` 下是与 demo 代码无直接关系的阅读笔记和项目文档，不参与构建和测试：
+`docs/` 下是不参与构建和测试的项目文档：
 
 | 文档 | 内容 |
 | --- | --- |
-| [小游戏资源清单分析](./notes/小游戏资源清单.md) | 32 个站点按开发阶段重排、授权速查、清单未覆盖的空白与最小工作流 |
-| [WebGL 工业 3D 能力边界分析](./notes/WebGL工业3D能力边界.md) | DXF 百万图元、GB 级 BIM、节点式参数化三条路线的主张与仓库事实核对 |
-| [项目现状梳理](./notes/项目现状梳理.md) | 截至 2026-12-06 的仓库状态、架构机制、demo 清单、验证结果与已知风险 |
+| [项目结构](./docs/项目结构.md) | 目录树、核心链路、关键文件速查与不变量 |
+| [项目现状](./docs/项目现状.md) | 截至 2026-12-06 的仓库状态、验证结果与已知风险 |
+| [小游戏资源清单](./docs/参考/小游戏资源清单.md) | 32 个站点按开发阶段重排、授权速查、清单未覆盖的空白与最小工作流 |
+| [WebGL 工业 3D 能力边界](./docs/参考/WebGL工业3D能力边界.md) | DXF 百万图元、GB 级 BIM、节点式参数化三条路线的主张与仓库事实核对 |
 
 ## 协作约定
 
-修改流程、操作边界与验证矩阵见 [AGENTS.md](./AGENTS.md)；新增 demo、改主题或跑验证前先读对应章节。
+语言约定见 [AGENTS.md](./AGENTS.md)；常用命令与验证方式见上文，目录与关键文件定位见 [docs/项目结构.md](./docs/项目结构.md)。
 
 ## 可以继续加的东西（尚未实现）
 

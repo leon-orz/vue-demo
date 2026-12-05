@@ -1,0 +1,2 @@
+# 仓库统一 LF；Windows 结账也不要转成 CRLF。
+* text=auto eol=lf
