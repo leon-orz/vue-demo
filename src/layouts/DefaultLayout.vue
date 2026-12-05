@@ -20,7 +20,7 @@ const { isDark } = storeToRefs(app)
           >
             V
           </span>
-          <span>Vue Demo Lab</span>
+          <span>Vue Lab</span>
         </RouterLink>
 
         <nav class="ml-auto flex items-center gap-1 text-sm">
@@ -58,7 +58,7 @@ const { isDark } = storeToRefs(app)
       class="border-t border-slate-200/70 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-500"
     >
       <p>Vue 3.5 · Vite 8 · TypeScript 6 · Tailwind CSS 4 · Pinia 4 · Vitest 5</p>
-      <p class="mt-1">目录即 demo：在 src/demos 下新建文件夹，首页与路由自动出现。</p>
+      <p class="mt-1">小游戏与 Web3D：两个入口，各自生长。</p>
     </footer>
   </div>
 </template>

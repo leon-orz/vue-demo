@@ -103,7 +103,7 @@ Three.js / WebGL 等前端 3D 技术已经走过了“只能做酷炫营销页�
 
 ## 7. 与本仓库的关系
 
-本仓库（`vue-demo`）是 Vue 3 学习 demo 集合，技术栈里没有 Three.js，本任务也不引入它。可借鉴的只是与渲染无关的那部分：**Web Worker + TypedArray 的流式解析**可以做成一个纯 TypeScript demo 主题（不碰 WebGL，测试好写）；空间索引也可以作为纯逻辑 demo。是否落地另议，本文只做记录。
+本仓库是 Vue 3 的小游戏与 Web3D 展示站，技术栈里目前没有 Three.js，Web3D 页也还没有实现。本文只做能力边界记录：后续若引入 3D 渲染，优先评估 Three.js；可借鉴的是与渲染无关的那部分——**Web Worker + TypedArray 的流式解析**、空间索引，都可以先以纯 TypeScript 模块验证，再决定是否接入 Web3D 页。
 
 ## 8. 待核实清单
 

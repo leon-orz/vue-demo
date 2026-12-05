@@ -4,7 +4,7 @@ import { createPinia } from 'pinia'
 import { beforeAll, describe, expect, it } from 'vitest'
 
 import App from '@/App.vue'
-import { demos } from '@/demos/registry'
+import { entries } from '@/config/entries'
 import router from '@/router'
 
 // jsdom 没有实现 matchMedia，而 usePreferredDark 会用到。
@@ -35,31 +35,27 @@ async function mountApp() {
   return wrapper
 }
 
-describe('demo lab', () => {
-  it('首页渲染出全部 demo 卡片', async () => {
+describe('app', () => {
+  it('首页展示所有入口', async () => {
     await router.push('/')
     const wrapper = await mountApp()
     const text = wrapper.text()
 
-    expect(text).toContain('Vue Demo Lab')
-    expect(text).toContain('TAGS')
-    for (const demo of demos) {
-      expect(text).toContain(demo.meta.title)
-      expect(text).toContain(demo.meta.description)
+    for (const entry of entries) {
+      expect(text).toContain(entry.title)
     }
   })
 
-  it('每个 demo 路由都能正常挂载', async () => {
+  it('每个入口都能打开并返回首页', async () => {
     const wrapper = await mountApp()
 
-    for (const demo of demos) {
-      await router.push(`/demos/${demo.slug}`)
+    for (const entry of entries) {
+      await router.push(entry.to)
       await flushPromises()
 
       const text = wrapper.text()
-      expect(text).toContain(demo.meta.title)
-      expect(text).toContain(demo.meta.description)
-      expect(text).toContain('返回 demo 列表')
+      expect(text).toContain(entry.title)
+      expect(text).toContain('返回首页')
     }
   })
 })
