@@ -159,6 +159,7 @@
 | 类型契约 | `src/types/demo.ts`、`src/types/router.d.ts` |
 | 测试配置 / 冒烟 | `vitest.config.ts`、`src/app.smoke.test.ts` |
 | 项目说明 / demo 清单 | `README.md` |
+| 项目现状快照（架构、验证结果、风险） | `notes/项目现状梳理.md` |
 
 目录级 AGENTS.md：暂无。若目标 Agent 支持子目录文件，新增时优先读最近的 AGENTS.md；不支持则按本表定位。
 
