@@ -92,7 +92,6 @@ export function useSignupForm() {
     form,
     errors,
     touched,
-    isValid,
     submitting,
     submitted,
     touch,

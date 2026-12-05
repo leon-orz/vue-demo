@@ -13,9 +13,5 @@ export const useAppStore = defineStore('app', () => {
     isDark.value = !isDark.value
   }
 
-  function setDark(value: boolean) {
-    isDark.value = value
-  }
-
-  return { isDark, toggleDark, setDark }
+  return { isDark, toggleDark }
 })
