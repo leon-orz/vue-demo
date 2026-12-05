@@ -6,6 +6,7 @@ import { demoTags, demos } from '@/demos/registry'
 const keyword = ref('')
 const activeTag = ref<string | null>(null)
 
+// 关键词匹配标题、描述和标签；标签筛选与关键词是「且」的关系。
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
 

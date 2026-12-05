@@ -11,7 +11,7 @@
 
 ## 1. 项目速览
 
-- 主要技术栈：Vue 3.5 / Vite 8 / TypeScript `~6.0.3` / Tailwind CSS 4 / Pinia 4 / Vue Router 5 / VueUse 15 / Vitest 5；细节见 `package.json`，不主动升级（vue-tsc 未验证 TS 7，Vue 不上 3.6 RC）。
+- 主要技术栈：Vue 3.5 / Vite 8 / TypeScript `~6.0.3` / Tailwind CSS 4 / Pinia 4 / Vue Router 5 / VueUse 15 / Vitest 5；细节见 `package.json`，不主动升级（vue-tsc 未验证 TS 7；Vue 底座保持 3.5.x）。
 - 运行环境：Node >= 22.12.0（`engines`，实测 v24.21.0）；Windows + pwsh；仓库统一 LF。
 - 包管理：ESM（`"type": "module"`）+ npm + `package-lock.json`；不换 pnpm/yarn。
 - 主要入口：`src/main.ts` → `App.vue` → `router/index.ts`；首页 `views/HomeView.vue`，demo 外壳 `components/DemoPage.vue`。
@@ -19,7 +19,7 @@
 
 ## 2. 修改前必做
 
-1. 跑 `git status`，保护用户未提交的修改；若仍显示 `docs/`、`stack/` 被删除，先确认迁移方式，不要直接提交。
+1. 跑 `git status`，保护用户未提交的修改；工作区应只有本次相关改动（仓库已重写为当前 demo 结构，旧 `docs/`、`stack/` 不应再出现）。
 2. 读目标文件、直接调用方及相关测试。
 3. 读最近的目录级 AGENTS.md（目前没有，按第 8 节索引找入口）和适用契约。
 4. 判断影响范围，避免顺手修改无关代码。
@@ -30,7 +30,7 @@
 | 用途 | 执行目录 | 命令 | 前置条件与预期结果 |
 | --- | --- | --- | --- |
 | 安装依赖 | 根 | `npm install` | Node >= 22.12；生成/更新 `node_modules` |
-| 本地运行 | 根 | `npm run dev` | 依赖已装；5173 空闲时输出 `Local: http://localhost:5173`，被占则静默递增（启动前先查端口，见硬约束） |
+| 本地运行 | 根 | `npm run dev` | 由开发者自己启动，Agent 不执行（见硬约束）；5173 空闲时输出 `Local: http://localhost:5173`，被占则顺延到 5174、5175…；多项目并存必须统一 `host: '0.0.0.0'`，否则占用检测因地址族不同失效（原因见 `vite.config.ts` 注释） |
 | 构建 | 根 | `npm run build` | 依赖已装；类型检查通过并生成 `dist/` |
 | 类型检查 | 根 | `npm run typecheck` | 依赖已装；`vue-tsc` 无错误 |
 | 单测 | 根 | `npm test` | 依赖已装；Vitest 全绿 |
@@ -38,8 +38,8 @@
 
 **硬约束**（为什么 + 替代方案）：
 
-- 禁止在 pwsh 前台常驻 `npm run dev`：会占住会话。替代：后台任务，或让用户自己开终端。
-- 禁止随便启动项目（`npm run dev` / `npm run preview` 及任何监听端口的命令）：多个项目同时常驻会抢同一端口——`vite.config.ts` 固定 `port: 5173` 且未开 `strictPort`，被占后静默递增到 5174、5175…，最后分不清哪个 URL 属于哪个项目，还可能把别的项目端口占掉，清理也容易误杀。替代：只改文档/类型/单测时根本不起服务；确需看页面先说明用途并检查 5173 及附近端口占用（`Get-NetTCPConnection -LocalPort 5173 -ErrorAction SilentlyContinue`），只用后台任务或用户自己的终端，任务结束立即停掉，不长期留在后台。
+- **禁止由 Agent 启动项目**（`npm run dev` / `npm run preview` / `vite` 及任何监听端口的命令）：开发者本人会自己启动开发服务器，Agent 再起一个就会抢端口——`vite.config.ts` 不写 `port`（Vite 默认 5173），`strictPort` 也是默认 `false`（被占后顺延到 5174、5175…），最后分不清哪个 URL 属于哪个项目，还可能把别的项目端口占掉，清理也容易误杀。替代：任何情况下都不由 Agent 起服务；需要看页面时请用户自己启动，Agent 只负责改代码、类型检查与单测（`vue-tsc`、`vitest run` 不监听端口），视觉验收由用户完成。
+- 禁止在 pwsh 前台常驻长任务（含 `npm run dev`）：会占住会话。替代：改用一次性命令，或让用户自己开终端。
 - 禁止擅自安装/升级依赖、改 `package-lock.json`、换包管理器：锁文件与版本是验证基线。替代：先确认现有依赖是否够用，确需再问。
 - 禁止跑批量格式化/批量重写：当前无 Prettier/ESLint，命令会重写整个 `src/`。替代：只编辑本次涉及的文件。
 - 禁止跑无关的全量任务：耗时且掩盖本次改动。替代：按第 7 节验证矩阵执行。
@@ -82,7 +82,8 @@
 
 ## 5. 项目约定与例外
 
-- 格式：无 Prettier/ESLint 配置；以相邻文件的现有风格为准（2 空格、单引号、无分号、LF），不复制规则表。
+- 格式：无 Prettier/ESLint 配置；以相邻文件的现有风格为准（2 空格、单引号、无分号、LF）。仓库暂无 `.gitattributes`，编辑时保持 LF，不做批量行尾转换。
+- 注释：用简体中文；优先解释“为什么/约束”，不复述代码；导出的类型、纯函数和非直观逻辑用 JSDoc，单行 JSDoc 以句号结尾。
 - 样式：Tailwind 4 CSS-first，token 在 `main.css` 的 `@theme`；优先 `.card` / `.btn` / `.input` / `.tag` / `.label` / `.code-inline` 与 `brand-*` / `slate-*`。
 - Vue/TS：`<script setup lang="ts">` + Composition API；导入顺序 `node:` → 第三方 → `@/` → 相对路径；`strict` + `import type`，不用 `any` / `@ts-ignore`；props/emits 用类型声明，`defineModel` 做自定义 v-model，`withDefaults` 给默认值。
 - 命名/类型：组件 PascalCase，目录 kebab-case，变量/函数 camelCase；`useXxx` 放使用它的 demo 目录；`DemoMeta` 在 `types/demo.ts`，路由 meta 增强在 `types/router.d.ts`。
@@ -113,7 +114,7 @@
 - 泄露密钥、令牌、个人数据或其他敏感信息。
 - 伪造命令执行、测试或验证结果；为通过检查删测试、隐藏错误或绕过安全约束。
 - 未经授权提交、推送、发布、部署或访问生产数据；不用 `git add -A` 提交无关文件（替代：显式列路径）。
-- 未经本次任务需要就启动 `npm run dev` / `npm run preview` 等常驻服务：会污染端口、多项目抢同一端口（原因与替代见第 3 节硬约束）。
+- 由 Agent 启动任何常驻/监听端口的服务（`npm run dev` / `npm run preview` / `vite`）：开发者会自己启动，重复起会抢端口（原因与替代见第 3 节硬约束）。
 
 ## 7. 验证与完成定义
 
@@ -137,7 +138,7 @@
 - [ ] 未运行或失败的项目已说明原因及影响。
 - [ ] 最终说明包含：改了什么、验证了什么、仍有什么风险。
 
-**测试状态**：有 `npm test`（Vitest）与 `vue-tsc`；无 ESLint、Prettier、CI、E2E。样式/交互没有自动化视觉验证，需人工看页面；不得声称跑过不存在的命令。
+**测试状态**：有 `npm test`（Vitest）与 `vue-tsc`；无 ESLint、Prettier、CI、E2E。样式/交互没有自动化视觉验证，需人工看页面——由用户自己启动 dev server 查看，Agent 不起服务；不得声称跑过不存在的命令。
 
 **失败处理**：先判断是否本次引入；是则修复；不是则说明基线问题，不掩盖、不通过改测试变绿。
 
@@ -164,5 +165,6 @@
 ## 9. 维护方式
 
 - 维护责任：仓库所有者/当前任务负责人负责回写。
+- 文档分工：`README.md` 面向使用者（技术栈、命令、目录、demo 清单），本文件面向协作者（约束、配方、验证矩阵）；同一事实两边都要回写。
 - 以下变化应同步回写：命令、入口、目录职责、`DemoMeta`/路由契约、操作边界。
 - 发现文档过时：按已验证事实修正；冲突无法判断时先说明，不继续传播旧约定；已由工具稳定拦截的规则可删或缩为一条命令。

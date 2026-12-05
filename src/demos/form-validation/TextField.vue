@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// defineModel 提供 v-model；input 事件通知父组件在输入时校验已触碰字段。
 withDefaults(
   defineProps<{
     label: string

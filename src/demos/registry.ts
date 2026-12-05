@@ -3,10 +3,10 @@ import type { Component } from 'vue'
 import type { DemoMeta } from '@/types/demo'
 
 export interface DemoEntry {
-  /** 目录名，同时用作路由 slug */
+  /** 目录名，同时用作路由 slug。 */
   slug: string
   meta: DemoMeta
-  /** 懒加载的 demo 页面组件 */
+  /** 懒加载的 demo 页面组件。 */
   component: () => Promise<Component>
 }
 
@@ -31,10 +31,10 @@ for (const [file, mod] of Object.entries(metaModules)) {
   entries.push({ slug, meta: mod.default, component })
 }
 
-/** 按 meta.order 升序排列的 demo 列表 */
+/** 按 meta.order 升序排列的 demo 列表。 */
 export const demos = entries.sort((a, b) => (a.meta.order ?? 999) - (b.meta.order ?? 999))
 
-/** 首页筛选用到的全部标签 */
+/** 首页筛选用到的全部标签（按中文排序）。 */
 export const demoTags = [...new Set(demos.flatMap((demo) => demo.meta.tags))].sort((a, b) =>
   a.localeCompare(b, 'zh-Hans-CN'),
 )

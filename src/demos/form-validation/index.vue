@@ -4,6 +4,7 @@ import DemoPage from '@/components/DemoPage.vue'
 import TextField from './TextField.vue'
 import { useSignupForm } from './useSignupForm'
 
+// 组件只负责渲染与事件绑定；表单状态和校验规则都在 useSignupForm 里。
 const { form, errors, touched, submitting, submitted, touch, handleInput, submit, reset } =
   useSignupForm()
 </script>

@@ -3,6 +3,7 @@ import { computed, reactive, ref, toRefs, watch } from 'vue'
 
 import DemoPage from '@/components/DemoPage.vue'
 
+// 购物车状态用 reactive 建模，computed 只做派生，watch 记录 total 的变化。
 interface Product {
   id: number
   name: string

@@ -10,8 +10,10 @@ export interface SignupForm {
 
 export type SignupField = keyof SignupForm
 
+/** 表单字段顺序：提交与重置时统一遍历。 */
 const FIELDS: SignupField[] = ['name', 'email', 'password']
 
+/** 每个字段的校验规则；规则本身是纯函数，便于单测。 */
 const RULES: Record<SignupField, Validator[]> = {
   name: [required('请输入昵称'), minLength(2, '昵称至少 2 个字符')],
   email: [required('请输入邮箱'), email()],
@@ -54,6 +56,7 @@ export function useSignupForm() {
     if (touched[field]) validateField(field)
   }
 
+  /** 所有字段都通过规则时为 true，不依赖 touched 状态。 */
   const isValid = computed(() => FIELDS.every((field) => validate(form[field], RULES[field]) === null))
 
   async function submit() {

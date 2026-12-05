@@ -27,6 +27,7 @@ beforeAll(() => {
   window.scrollTo = () => {}
 })
 
+// 挂载整个 App，并等待初始路由解析完成。
 async function mountApp() {
   const wrapper = mount(App, { global: { plugins: [createPinia(), router] } })
   await router.isReady()

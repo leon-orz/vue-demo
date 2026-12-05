@@ -25,6 +25,7 @@ const todos = useLocalStorage<Todo[]>('demo-lab:todos', [
 ])
 
 const draft = ref('')
+// filter 只是视图状态，不写入 localStorage；todos 才会持久化。
 const filter = ref<Filter>('all')
 
 const remaining = computed(() => todos.value.filter((todo) => !todo.done).length)

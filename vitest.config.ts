@@ -14,7 +14,7 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
     // forks 池会 fork 子进程；在受限沙箱 / Windows 管道受限环境里更容易失败。
-    // 纯函数测试用线程池足够，也更快。
+    // 当前测试规模用线程池足够，也更快。
     pool: 'threads',
   },
 })

@@ -6,6 +6,7 @@ const DARK_KEY = 'demo-lab:dark'
 
 export const useAppStore = defineStore('app', () => {
   const prefersDark = usePreferredDark()
+  // 首次访问跟随系统偏好；已有本地值时以 localStorage 为准。
   const isDark = useLocalStorage(DARK_KEY, prefersDark.value)
 
   function toggleDark() {

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+// 标题、描述与标签由路由 meta 注入，demo 页面只负责自己的内容。
 const meta = computed(() => route.meta.demo)
 </script>
 
