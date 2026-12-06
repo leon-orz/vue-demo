@@ -1,96 +1,95 @@
 # Vue Lab
 
-一个用 **Vue 3 + Vite + TypeScript** 写的小游戏与 Web3D 展示站。首页只有两个入口：**小游戏**和 **Web3D**，两个方向各自从一个最小可运行版本开始，逐步补全内容。
+一个用于快速验证网页实验功能的 Vue 项目。当前实验方向是卡牌表现：在网页中渲染一张原创示例卡牌，探索动态画面、分层视差、3D 倾斜、全息闪卡材质、扫光与抽卡特效。
 
-## 技术栈
+首页提供“卡牌实验”和“Web3D”两个实验入口。现阶段主要开发集中在 `/mini-game` 的卡牌实验台，路径暂保留以兼容已有链接。
 
-| 类别   | 选型                                                | 版本   |
-| ------ | --------------------------------------------------- | ------ |
-| 框架   | Vue（`<script setup lang="ts">` + Composition API） | 3.5.x  |
-| 构建   | Vite（Rolldown 内核）                               | 8.4.x  |
-| 语言   | TypeScript（由 vue-tsc 做类型检查）                 | 6.0.x  |
-| 路由   | Vue Router                                          | 5.6.x  |
-| 状态   | Pinia（只放应用外壳状态）                           | 4.1.x  |
-| 工具库 | VueUse                                              | 15.1.x |
-| 样式   | Tailwind CSS 4（CSS-first，无 config 文件）         | 4.3.x  |
-| 测试   | Vitest + jsdom + @vue/test-utils                    | 5.1.x  |
-| 调试   | vite-plugin-vue-devtools                            | 8.2.x  |
+## 当前实验
 
-> 版本说明：Vue 侧的类型检查工具链（vue-tsc）目前主要按 TS 5/6 验证，因此 TypeScript 锁定 `~6.0.3`；Vue 底座保持 3.5.x。升级前先确认 vue-tsc 与目标版本兼容，不跟随 npm 的 `latest`。
+`/mini-game` 页面并排展示两种常见集换式卡牌比例，并提供 13 种 2D 卡面效果的对照区，涵盖指针倾斜、动态画面、全息材质、扫光与组合效果。当前展示中的分层卡面使用 CSS 与 SVG，指针移动通过 `useCardTilt` 驱动卡片角度与高光位置。
 
-## 快速开始
+仓库中另有 Three.js 卡牌实验组件 `SaiyanCardDemo.vue`，实现实时 WebGL 卡面、指针交互和揭晓动画，并支持录制动画。这是独立实验原型，目前没有挂载到 `/mini-game` 页面。当前页面中的卡牌美术是实验用原创示意素材，后续可以替换为适合目标卡牌风格的插画与内容。
+
+`/web3d` 仍是单独的 Web3D 实验入口。当前目录与页面状态以源码为准，实验方向可以逐步演进。
+
+## 技术栈与配置
+
+| 类别 | 配置 |
+| --- | --- |
+| 框架 | Vue 3.5、Vue Router 5、Pinia 4 |
+| 语言与构建 | TypeScript 6、Vite 8 |
+| 样式 | Tailwind CSS 4，通过 Vite 插件集成 |
+| 3D | Three.js 0.187 |
+| 测试 | Vitest 5、jsdom、Vue Test Utils |
+| Node | `package.json` 要求 `>=26.14.0`，Volta 固定 `26.14.0` |
+| 包管理器 | npm，依赖锁文件为 `package-lock.json` |
+
+Vite 配置 Vue、Vue DevTools 与 Tailwind 插件，`@` 指向 `src/`。开发服务器绑定 `0.0.0.0`，启动后自动打开浏览器，默认端口从 5173 开始并在被占用时顺延。Vitest 使用 Node 环境和 threads 池，测试匹配 `src/**/*.test.ts`。
+
+## 开始使用
 
 ```bash
 npm install
-npm run dev     # 默认 http://localhost:5173
+npm run dev
 ```
 
-> 5173 被占用时 Vite 会静默顺延到 5174、5175…，以启动日志里的 `Local` 地址为准。
-
-其他命令：
+常用检查与构建命令：
 
 ```bash
-npm run build      # vue-tsc 类型检查 + vite build
-npm run preview    # 预览构建产物
-npm run typecheck  # 只做 .vue / TS 类型检查
-npm test           # vitest run：遍历首页入口 + 内页冒烟
+npm test           # 运行 Vitest
+npm run typecheck  # Vue / TypeScript 类型检查
 npm run lint       # ESLint
-npm run format     # Prettier 格式化
+npm run format:check
+npm run build      # 类型检查并构建
+npm run preview    # 本地预览构建产物
 ```
 
-要求 Node `>=26.14.0`（`package.json` 的 `engines`；项目内已用 `volta` 字段固定 26.14.0，进入目录 Volta 会自动切换）。
-
-> 包管理器：只用 npm，`package-lock.json` 是依赖基线；不要换 pnpm/yarn，也不要手工改锁文件。确需增删依赖时先确认现有版本是否够用。
-
-## 页面
-
-| 路由         | 页面                          | 状态                 |
-| ------------ | ----------------------------- | -------------------- |
-| `/`          | 首页：小游戏 / Web3D 两个入口 | 已完成               |
-| `/mini-game` | 小游戏                        | 占位，待实现玩法闭环 |
-| `/web3d`     | Web3D                         | 占位，待实现首个场景 |
-
-未知路径统一重定向到 `/`。内页共用 `EntryPage` 外壳（返回首页 + 标题/描述/标签）。
-
-## 目录结构
+## 主要目录
 
 ```text
 .
-├─ src/        # 应用源码：views 下的三个页面 + 共用壳
-├─ docs/       # 项目文档：结构、参考资料
-├─ public/     # 原样拷贝的静态资源
-├─ index.html  # 入口 HTML（含首屏主题恢复脚本）
-├─ vite.config.ts / vitest.config.ts
-├─ tsconfig.json / tsconfig.node.json
-├─ eslint.config.js / .prettierrc.json / .editorconfig
-└─ README.md / AGENTS.md
+├─ src/
+│  ├─ components/card-lab/  # 卡牌效果、分层美术、Three.js 实验
+│  ├─ composables/          # 卡牌交互逻辑
+│  ├─ config/               # 首页入口及路由共享配置
+│  ├─ layouts/              # 全局页面框架
+│  ├─ router/               # Vue Router 配置
+│  ├─ stores/               # 应用外壳状态
+│  ├─ styles/               # 全局 Tailwind 样式与设计 token
+│  └─ views/                # 首页、卡牌实验页、Web3D 页
+├─ docs/                    # 项目结构、阶段信息与参考资料
+├─ public/                  # 静态资源
+├─ index.html
+├─ package.json
+├─ vite.config.ts
+└─ vitest.config.ts
 ```
 
-完整的目录职责、路由链路和“改哪里”速查见 [docs/项目结构.md](./docs/项目结构.md)。
+完整文件职责与页面调用链见 [项目结构](./docs/项目结构.md)，当前开发阶段见 [阶段与目录摘要](./docs/stage-and-layout.md)。卡牌技术调研与实施资料见 [参考资料目录](./docs/参考/)。
 
-## 约定
+## 项目约定
 
-- **主题**：`index.html` 的首屏脚本与 `src/stores/app.ts` 共用 `vue-lab:dark`，改 key 必须两处一起改；`isDark` 是唯一数据源，`App.vue` 的 `watchEffect` 负责同步 `html.dark`。
-- **样式**：Tailwind CSS 4 CSS-first，token 在 `src/styles/main.css` 的 `@theme`；深色由 `html.dark` 控制，不跟随系统媒体查询。
-- **状态边界**：Pinia 只放跨页面外壳状态（当前是主题）；页面自己的状态就近放在页面或组件里。
-- **数据**：暂不接真实接口；用 `localStorage` 时 key 以 `vue-lab:` 开头，不放密钥。
-- **入口声明**：首页、路由、冒烟测试共用 `src/config/entries.ts`；新增方向改这一处，再新建页面即可。
-- **工程化**：ESLint（正确性）+ Prettier（格式）+ EditorConfig；改完跑 `npm run lint` 与 `npm run format:check`，统一 LF 由 `.gitattributes` 与 `.editorconfig` 保证。
+- 首页入口与路由来自 `src/config/entries.ts`，新增或调整入口时以此为单一配置源。
+- 页面实验状态优先放在页面、组件或 composable 中。Pinia 当前用于主题等应用外壳状态。
+- Tailwind CSS 4 使用 CSS-first 配置，设计 token 位于 `src/styles/main.css`。
+- 深色主题 key 为 `vue-lab:dark`，`index.html` 的首屏脚本与 `src/stores/app.ts` 需要保持一致。
+- 使用 `localStorage` 时，key 以 `vue-lab:` 开头。仓库不存放密钥。
+- 格式统一使用 LF。修改后可运行 lint、格式检查、类型检查和测试命令验证。
 
-## 项目文档
+## 路由
 
-| 文档                                                         | 内容                                                              |
-| ------------------------------------------------------------ | ----------------------------------------------------------------- |
-| [项目结构](./docs/项目结构.md)                               | 目录树、路由与页面链路、关键文件速查、约定                        |
-| [小游戏资源清单](./docs/参考/小游戏资源清单.md)              | 32 个资源站点按开发阶段重排、授权速查、空白与最小工作流           |
-| [WebGL 工业 3D 能力边界](./docs/参考/WebGL工业3D能力边界.md) | DXF 百万图元、GB 级 BIM、节点式参数化三条路线的主张与仓库事实核对 |
+| 路由 | 页面 | 当前内容 |
+| --- | --- | --- |
+| `/` | 首页 | 展示卡牌实验与 Web3D 实验入口 |
+| `/mini-game` | 卡牌实验台 | 卡牌比例及 CSS/SVG 动效方案对照 |
+| `/web3d` | Web3D | 独立实验入口页 |
 
-## 后续
+未知路径会重定向到首页，内页共用统一外壳。
 
-- 小游戏：确定引擎/渲染方式，先完成移动、碰撞、计分的最小闭环。
-- Web3D：确定渲染方案，完成模型加载、相机控制与首个性能预算。
-- 视需要补 E2E 与部署配置。
+## 后续方向
+
+持续围绕卡牌原型比较实现路线，逐步验证卡面插画层次、指针交互、动态粒子、全息闪卡材质、3D 表现与揭晓演出，再根据效果决定整合方式。当前的主要目标是做出一张具有动态层次、特效和立体闪卡观感的网页卡牌。
 
 ## 部署提示
 
-构建产物是纯静态文件。若使用 `createWebHistory`，服务器需要把未知路径 fallback 到 `index.html`（Nginx `try_files`、Vercel/Netlify 重写规则）；托管在子路径时设置 `base`，代码里已用 `import.meta.env.BASE_URL` 初始化 router。
+构建产物为静态文件。使用 `createWebHistory` 部署时，服务器需要将未知路径回退到 `index.html`。托管在子路径时需设置 Vite `base`。

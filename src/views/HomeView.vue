@@ -17,7 +17,7 @@ import { entries } from '@/config/entries'
           两个方向，两个入口。
         </h1>
         <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
-          小游戏与 Web3D：各自从一个能跑起来的最小版本开始，逐步长成完整的作品。
+          卡牌实验与 Web3D：各自从一个能跑起来的最小版本开始，逐步长成完整的作品。
         </p>
       </div>
     </section>
