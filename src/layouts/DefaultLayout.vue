@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { useAppStore } from '@/stores/app'
 
+const route = useRoute()
+const isShowcase = computed(() => route.name === 'mini-game')
 const app = useAppStore()
 const { isDark } = storeToRefs(app)
 </script>
@@ -20,7 +24,7 @@ const { isDark } = storeToRefs(app)
           >
             V
           </span>
-          <span>Vue Lab</span>
+          <span class="max-[360px]:sr-only">Vue Lab</span>
         </RouterLink>
 
         <nav class="ml-auto flex items-center gap-1 text-sm">
@@ -28,9 +32,17 @@ const { isDark } = storeToRefs(app)
             to="/"
             class="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
-            首页
+            {{ isShowcase ? '返回首页' : '首页' }}
+          </RouterLink>
+          <RouterLink
+            v-if="isShowcase || route.name === 'card-effects'"
+            :to="{ name: isShowcase ? 'card-effects' : 'mini-game' }"
+            class="rounded-lg px-2 py-1.5 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            {{ isShowcase ? '效果对照' : '全息卡牌' }}
           </RouterLink>
           <a
+            v-else
             href="https://cn.vuejs.org/guide/"
             target="_blank"
             rel="noreferrer"
@@ -55,10 +67,10 @@ const { isDark } = storeToRefs(app)
     </main>
 
     <footer
+      v-if="!isShowcase"
       class="border-t border-slate-200/70 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-500"
     >
       <p>Vue 3.5 · Vite 8 · TypeScript 6 · Tailwind CSS 4 · Pinia 4 · Vitest 5</p>
-      <p class="mt-1">卡牌实验与 Web3D：两个入口，各自生长。</p>
     </footer>
   </div>
 </template>

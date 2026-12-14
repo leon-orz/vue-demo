@@ -318,7 +318,7 @@ export function createDiorama(): DioramaHandle {
 
   let revealProgress = 0
 
-  const update = (elapsed: number, _delta: number) => {
+  const update = (elapsed: number) => {
     auraMat.uniforms.uTime.value = elapsed
     auraMat.uniforms.uBoost.value = revealProgress * 1.4
     particleMat.uniforms.uTime.value = elapsed

@@ -14,16 +14,16 @@ import { entries } from '@/config/entries'
           Vue Lab
         </p>
         <h1 class="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-          两个方向，两个入口。
+          卡牌与 Web3D 实验室
         </h1>
         <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
-          卡牌实验与 Web3D：各自从一个能跑起来的最小版本开始，逐步长成完整的作品。
+          先看完整的动态卡面，也可以单独对比每种效果。
         </p>
       </div>
     </section>
 
     <section class="mx-auto w-full max-w-5xl px-4 py-10">
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-3">
         <RouterLink
           v-for="entry in entries"
           :key="entry.to"

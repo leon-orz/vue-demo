@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
 import EntryView from '@/components/EntryView.vue'
 import CardEffectPreview from '@/components/card-lab/CardEffectPreview.vue'
 import LayeredCardPreview from '@/components/card-lab/LayeredCardPreview.vue'
-import { cardGroups, cardEffectSchemes } from '@/components/card-lab/cardEffectSchemes'
+import { cardEffectSchemes, cardGroups } from '@/components/card-lab/cardEffectSchemes'
 
-const groups = computed(() =>
-  cardGroups.map((group) => ({
-    ...group,
-    schemes: cardEffectSchemes.filter((scheme) => scheme.group === group.id),
-  })),
-)
+const groups = cardGroups.map((group) => ({
+  ...group,
+  schemes: cardEffectSchemes.filter((scheme) => scheme.group === group.id),
+}))
 
 const ratioVariants = [
   { key: '63x88' as const, label: '63 × 88', note: '宝可梦 / 万智牌 / 扑克牌标准 · 0.716' },
@@ -22,12 +18,9 @@ const ratioVariants = [
 <template>
   <EntryView>
     <section>
-      <p class="text-sm leading-6 text-slate-600 dark:text-slate-300">
-        同一张卡、两种标准比例并排对比。纯 CSS + SVG 实现（<b>没有 WebGL 依赖</b>，所以一定能显示），
-        鼠标移上去有倾斜与层间视差，全息/镭射/扫光都在。
-      </p>
-      <p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-        角色是分层矢量剪影：金色炸发 + 道服 + 气焰 + 能量环，不画脸、只留发光眼缝，避免"不像"的问题。
+      <h2 class="text-lg font-semibold tracking-tight">卡牌比例</h2>
+      <p class="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+        在两张分层卡面上移动指针，比较角色轮廓、气焰和视差。两张卡均使用 CSS 和 SVG 绘制。
       </p>
 
       <div class="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-6">
@@ -43,16 +36,16 @@ const ratioVariants = [
       </div>
 
       <p class="mt-4 text-xs leading-5 text-slate-500 dark:text-slate-400">
-        对比要点：63×88 更宽、横向气焰有呼吸空间；59×86 更瘦长、角色显得更高更"立"。
+        63 × 88 为两侧气焰留出更多空间，59 × 86 让角色显得更修长。
       </p>
     </section>
 
-    <details class="mt-10 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+    <details open class="mt-10 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
       <summary class="cursor-pointer text-sm font-medium text-slate-700 dark:text-slate-200">
-        备选方案：13 种 2D 效果（点击展开对照）
+        {{ cardEffectSchemes.length }} 种 2D 效果
       </summary>
       <p class="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-        同一张卡的纯 CSS / SVG / Canvas 实现，用于和上面的分层版对比观感与成本。A3、D2 可点击。
+        移动指针查看光影变化，点击 A3 翻面，点击 D2 触发抽卡爆发。
       </p>
 
       <div class="mt-6 space-y-10">
